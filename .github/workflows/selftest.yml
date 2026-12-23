@@ -1,0 +1,58 @@
+name: Reproducibility Selftest & Fail-Closed Gate
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run all 7 verification scripts (--selftest with -W error)
+        run: |
+          python3 -W error build_real_caches.py --selftest
+          python3 -W error verify_inductive_pca_and_bootstrap.py --selftest
+          python3 -W error verify_transductive_ica_and_gw.py --selftest
+          python3 -W error verify_jacobi_stability.py --selftest
+          python3 -W error verify_sd_z2d_spectral.py --selftest
+          python3 -W error verify_skew3rd_od_collapse.py --selftest
+          python3 -W error verify_diagonal_ablation.py --selftest
+
+      - name: Verify fail-closed exit code 2 on empty --dir
+        shell: bash
+        run: |
+          EMPTY_DIR=$(mktemp -d)
+          set +e
+          python3 -W error verify_inductive_pca_and_bootstrap.py --dir "$EMPTY_DIR"
+          RC=$?
+          set -e
+          rmdir "$EMPTY_DIR"
+          echo "empty --dir exit code: ${RC}"
+          if [ "${RC}" -ne 2 ]; then
+            echo "ERROR: Expected fail-closed exit code 2, got ${RC}" >&2
+            exit 1
+          fi
