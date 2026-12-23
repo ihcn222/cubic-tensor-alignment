@@ -1,0 +1,23 @@
+{
+  "title": "Permutation-Invariant Cubic Tensor Alignment: High-Dimensional Concentration, Exact Regime B Variance Dichotomy, and Zero-Oracle S_d ⋉ Z_2^d Spectral Recovery",
+  "upload_type": "software",
+  "description": "Public release package including the compiled manuscript PDF, Overleaf LaTeX+figures bundle, standalone Python verification scripts with embedded --selftest oracle gates (-W error clean) and fail-closed real-data cache loader (exit code 2), and GitHub Actions CI. Core algebraic invariants (Lean 4 Init-only modules M3-M8: 30 core theorems, 22 design invariants, 0 sorryAx, 0 Classical.choice) are packaged separately in cubic-tensor-alignment-lean4. AI Assistance Disclosure: Large language models were used as collaborative tools for mathematical formulation, proof drafting and verification assistance, code implementation, and manuscript editing; core algebraic claims were independently machine-checked in Lean 4 and numerical routines were verified via standalone self-tests. This release is provided as-is as a research archive, and the author takes full responsibility for its content.",
+  "creators": [
+    {
+      "name": "Tanaka, Yasuyuki",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0002-6706-4562"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "representational alignment",
+    "cubic tensor concentration",
+    "Byzantine-robust aggregation",
+    "spectral sign alignment",
+    "skewness diagonalization",
+    "Lean 4"
+  ],
+  "notes": "Dual license: all Python scripts, CI workflows, and source code are licensed under MIT; the manuscript PDF, LaTeX source, and figures in paper/ are licensed under CC-BY-4.0."
+}
