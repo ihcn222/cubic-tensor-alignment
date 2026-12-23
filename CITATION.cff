@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or reproducibility code, please cite it using the metadata below."
+type: software
+title: "Permutation-Invariant Cubic Tensor Alignment: High-Dimensional Concentration, Exact Regime B Variance Dichotomy, and Zero-Oracle S_d ⋉ Z_2^d Spectral Recovery"
+version: "1.0.0"
+date-released: "2026-12-22"
+authors:
+  - family-names: "Tanaka"
+    given-names: "Yasuyuki"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0002-6706-4562"
+repository-code: "https://github.com/ihcn222/cubic-tensor-alignment"
+url: "https://github.com/ihcn222/cubic-tensor-alignment"
+license: "MIT"
+# After Zenodo mints DOIs on the first GitHub Release, uncomment and fill in:
+# doi: "10.5281/zenodo.XXXXXXX"
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+#     description: "Zenodo Concept DOI (all versions)"
+#   - type: doi
+#     value: "10.5281/zenodo.YYYYYYY"
+#     description: "Zenodo Version DOI (v1.0.0)"
+keywords:
+  - representational alignment
+  - third-order tensor concentration
+  - Byzantine-robust aggregation
+  - spectral sign alignment
+  - skewness diagonalization
+  - Lean 4 formal verification
+preferred-citation:
+  type: generic
+  title: "Permutation-Invariant Cubic Tensor Alignment: High-Dimensional Concentration, Exact Regime B Variance Dichotomy, and Zero-Oracle S_d ⋉ Z_2^d Spectral Recovery"
+  authors:
+    - family-names: "Tanaka"
+      given-names: "Yasuyuki"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0002-6706-4562"
+  year: 2026
+  license: "CC-BY-4.0"
+  notes: "Dual-licensed release: code under MIT, manuscript PDF and figures under CC-BY-4.0."
